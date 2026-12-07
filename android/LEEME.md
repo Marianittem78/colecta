@@ -6,8 +6,9 @@ sideload como `Colecta.apk`.
 
 ## Origen de este proyecto
 
-El proyecto original no estaba en ningún repositorio: se perdió. Esta copia fue
-**reconstruida a partir del APK 1.0.3 distribuido**, combinando dos fuentes:
+El proyecto original no estaba en ningún repositorio, aunque sí existía en una
+carpeta local fuera de control de versiones. Esta copia fue **reconstruida a
+partir del APK 1.0.3 distribuido**, combinando dos fuentes:
 
 - `manifest.webmanifest` del sitio, de donde Bubblewrap deriva nombre, colores,
   íconos, `start_url`, `display`, orientación y `share_target`.
@@ -19,6 +20,10 @@ La reconstrucción se validó comparando el APK generado contra el 1.0.3: todos 
 recursos TWA (`launchUrl`, `hostName`, `assetStatements`, `shareTarget`,
 `providerAuthority`, colores, splash) coinciden exactamente, y los PNG de
 `ic_launcher`, `ic_maskable` y `splash` son byte a byte idénticos.
+
+Después se comparó además contra el `twa-manifest.json` del proyecto original:
+coincide campo por campo, salvo los tres cambios buscados (`appVersionCode`,
+`appVersion`, `minSdkVersion`).
 
 ## Requisitos
 
@@ -70,12 +75,15 @@ Ese valor tiene que ser idéntico al de `assetlinks.json` de arriba.
 
 ### Sobre el alias y el keystore
 
-`twa-manifest.json` trae `signingKey.alias = "colecta"` y
-`signingKey.path = "./colecta.keystore"`. **Ambos son una inferencia, no un dato
-confirmado.** El alias se dedujo de que el APK 1.0.3 contiene
-`META-INF/COLECTA.RSA`, y jarsigner nombra ese archivo según el alias de la clave.
-El nombre del archivo del keystore no se puede recuperar de un APK. Ajustá los dos
-valores a los reales antes de usar `bubblewrap build`.
+El alias de la clave es **`colecta`**, confirmado contra el `twa-manifest.json`
+del proyecto original. (También se podía deducir del APK: contiene
+`META-INF/COLECTA.RSA`, y jarsigner nombra ese archivo según el alias.)
+
+`signingKey.path` dice `./signing.keystore`, una ruta relativa **a propósito**: el
+keystore vive en una carpeta local fuera del repositorio, y este repositorio es
+público, así que la ruta real no se registra acá. Apuntá `path` al archivo real
+antes de usar `bubblewrap build`, o pasá el keystore por línea de comandos a
+`apksigner`.
 
 El keystore no está acá y no debe commitearse: `.gitignore` ya excluye
 `*.keystore`, `*.jks` y `keystore.properties`.
