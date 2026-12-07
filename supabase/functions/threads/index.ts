@@ -2,8 +2,8 @@
 // que solo lleva a la publicación cuando lo abre un servidor (desde el navegador lo impide CORS).
 // Esta función lo abre, sin cuenta ni datos de la persona, y devuelve la dirección completa de la
 // publicación, el autor y el texto. Solo atiende a personas con sesión, para no ser un proxy abierto.
-import { createClient } from "npm:@supabase/supabase-js@2.117.2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2.117.2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2.120.0";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
 import { codigoShare, leerPublicacion } from "./logic.ts";
 
 const ORIGENES = new Set(["https://marianittem78.github.io", "http://localhost:8080", "http://127.0.0.1:8080"]);
