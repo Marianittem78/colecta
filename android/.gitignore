@@ -1,0 +1,13 @@
+# Específico de la máquina: la ruta del Android SDK
+local.properties
+
+# Artefactos de build
+build/
+.gradle/
+*.apk
+*.aab
+
+# Claves de firma: NUNCA commitear
+*.keystore
+*.jks
+keystore.properties

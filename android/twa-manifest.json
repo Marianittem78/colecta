@@ -1,0 +1,61 @@
+{
+  "packageId": "io.github.marianittem78.colecta",
+  "host": "marianittem78.github.io",
+  "name": "Colecta",
+  "launcherName": "Colecta",
+  "display": "standalone",
+  "themeColor": "#1C1D20",
+  "themeColorDark": "#1C1D20",
+  "navigationColor": "#1C1D20",
+  "navigationColorDark": "#1C1D20",
+  "navigationDividerColor": "#1C1D20",
+  "navigationDividerColorDark": "#1C1D20",
+  "backgroundColor": "#1C1D20",
+  "enableNotifications": false,
+  "startUrl": "/colecta/",
+  "iconUrl": "https://marianittem78.github.io/colecta/icons/app-512.png",
+  "maskableIconUrl": "https://marianittem78.github.io/colecta/icons/app-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./signing.keystore",
+    "alias": "colecta"
+  },
+  "appVersionName": "1.0.4",
+  "appVersionCode": 5,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://marianittem78.github.io/colecta/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://marianittem78.github.io/colecta/",
+  "minSdkVersion": 24,
+  "shareTarget": {
+    "action": "https://marianittem78.github.io/colecta/",
+    "method": "GET",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url"
+    }
+  },
+  "orientation": "default",
+  "fingerprints": [
+    {
+      "name": "Clave de Colecta",
+      "value": "6E:C9:7A:CB:07:05:2E:C9:5B:1D:1F:8E:3A:26:BA:DA:2B:74:A1:01:04:E2:46:2F:9B:75:4D:D7:E7:83:5A:9A"
+    }
+  ],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.4"
+}
