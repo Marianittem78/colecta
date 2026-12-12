@@ -4,8 +4,8 @@
 // sin sesión. Instagram: su página de inserción oficial (/embed/captioned/). Facebook: la publicación,
 // siguiendo el enlace corto /share/… si hace falta. Solo atiende a personas con sesión y solo abre
 // direcciones de publicaciones de esas dos redes, para no ser un proxy abierto.
-import { createClient } from "npm:@supabase/supabase-js@2.117.2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2.117.2/cors";
+import { createClient } from "npm:@supabase/supabase-js@2.120.0";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
 import { leerFacebook, leerInstagram, pedido } from "./logic.ts";
 
 const ORIGENES = new Set(["https://marianittem78.github.io", "http://localhost:8080", "http://127.0.0.1:8080"]);

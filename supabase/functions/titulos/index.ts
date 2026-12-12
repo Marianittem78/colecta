@@ -2,9 +2,9 @@
 // La llama la app con la sesión de la persona: el cliente de Supabase respeta RLS, así que solo
 // puede leer y modificar sus propios enlaces. Las claves viven en los secretos de la función:
 // con GEMINI_API_KEY usa Gemini; si no, Claude con ANTHROPIC_API_KEY.
-import { createClient } from "npm:@supabase/supabase-js@2.117.2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2.117.2/cors";
-import Anthropic from "npm:@anthropic-ai/sdk@0.131.0";
+import { createClient } from "npm:@supabase/supabase-js@2.120.0";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.120.0/cors";
+import Anthropic from "npm:@anthropic-ai/sdk@1.18.0";
 import {
   armarPedido, CUPO_DIARIO, esperaGemini, type Fila, GEMINI_MODEL, idsValidos, leerGemini, leerTitulos, MODEL, pedidoGemini, SCHEMA, SYSTEM,
 } from "./logic.ts";
@@ -65,6 +65,8 @@ async function conClaude(apiKey: string, filas: Fila[]): Promise<Resultado> {
       console.error("anthropic clave", e.status);
       return { error: "sin_clave", status: 503 };
     }
+    // APIConnectionError hereda de APIError desde el SDK 1.18, así que va antes para no perder el aviso
+    if (e instanceof Anthropic.APIConnectionError) { console.error("anthropic conexion", e.message); return { error: "ia", status: 502 }; }
     if (e instanceof Anthropic.APIError) { console.error("anthropic", e.status, e.message); return { error: "ia", status: 502 }; }
     console.error("anthropic conexion", String(e));
     return { error: "ia", status: 502 };

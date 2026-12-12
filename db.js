@@ -103,7 +103,13 @@
       if (!r.ok) throw new Error("auth_settings " + r.status);
       return (await r.json()).external || {};
     },
-    async signOut() { await sb.auth.signOut(); },
+    // El cierre es global (todos los dispositivos). Desde supabase-js 2.119 un fallo del
+    // servidor (sin conexión, por ejemplo) deja la sesión local intacta y el botón no haría
+    // nada; en ese caso se cierra al menos en este dispositivo, como recomienda la librería.
+    async signOut() {
+      const { error } = await sb.auth.signOut();
+      if (error) await sb.auth.signOut({ scope: "local" });
+    },
 
     // Se trae de a 1000 con un orden total (fecha + id): muchos enlaces comparten la misma fecha (se guardan
     // en lotes) y, ordenando solo por fecha, cada página podía repetir unos y saltear otros.
