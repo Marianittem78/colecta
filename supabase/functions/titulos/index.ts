@@ -2,9 +2,9 @@
 // La llama la app con la sesión de la persona: el cliente de Supabase respeta RLS, así que solo
 // puede leer y modificar sus propios enlaces. Las claves viven en los secretos de la función:
 // con GEMINI_API_KEY usa Gemini; si no, Claude con ANTHROPIC_API_KEY.
-import { createClient } from "npm:@supabase/supabase-js@2.117.2";
-import { corsHeaders } from "npm:@supabase/supabase-js@2.117.2/cors";
-import Anthropic from "npm:@anthropic-ai/sdk@0.131.0";
+import { createClient } from "npm:@supabase/supabase-js@2.121.0";
+import { corsHeaders } from "npm:@supabase/supabase-js@2.121.0/cors";
+import Anthropic from "npm:@anthropic-ai/sdk@1.25.0";
 import {
   armarPedido, CUPO_DIARIO, esperaGemini, type Fila, GEMINI_MODEL, idsValidos, leerGemini, leerTitulos, MODEL, pedidoGemini, SCHEMA, SYSTEM,
 } from "./logic.ts";
