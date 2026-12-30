@@ -51,8 +51,11 @@ def twaManifest = [
 ]
 
 android {
-    compileSdkVersion 36
+    compileSdk 36
     namespace "io.github.marianittem78.colecta"
+    buildFeatures {
+        resValues = true
+    }
     defaultConfig {
         applicationId "io.github.marianittem78.colecta"
         minSdkVersion 24
@@ -162,7 +165,7 @@ android {
         sourceCompatibility JavaVersion.VERSION_1_8
         targetCompatibility JavaVersion.VERSION_1_8
     }
-    lintOptions {
+    lint {
         checkReleaseBuilds false
     }
 }
