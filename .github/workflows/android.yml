@@ -1,0 +1,26 @@
+# Comprueba que el proyecto Android compila. No firma ni publica el APK.
+name: Compilar Android
+
+on:
+  pull_request:
+    paths:
+      - "android/**"
+      - ".github/workflows/android.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compilar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Compilar (sin firmar)
+        working-directory: android
+        run: ./gradlew assembleRelease --no-daemon
